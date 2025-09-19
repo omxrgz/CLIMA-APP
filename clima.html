@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="CSS/main.css">
+    
+    <title>APP CLIMA</title>
+</head>
+<body>
+    <h1>APP CLIMA</h1>
+
+<input class="inputCity" type="text" placeholder="CIUDAD">
+<button id="btn">BUSCAR</button>
+
+<div id="container"></div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+    <script> 
+    
+        $('#btn').click(function(){
+           var city = $('.inputCity').val();
+           const apiKey = 'eabab65e54b94dd09c0223613251109';
+      const url = `https://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${city}&lang=es`;
+    
+            $.getJSON(url, function(data){
+                var htmlClima = "<p>" + data.location.name + "</p>";
+                htmlClima += "<p>" + data.current.temp_c + "</p>";
+                htmlClima += "<img src='" + data.current.condition.icon + "'/>"; 
+                htmlClima += "<p>" + data.current.condition.text + "</p>";
+                $("#container").html(htmlClima);
+            })
+
+    
+
+    })
+    
+    
+
+    </script>
+
+
+
+</body>
+</html>
